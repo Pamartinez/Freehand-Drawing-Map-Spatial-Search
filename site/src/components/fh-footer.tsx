@@ -1,7 +1,7 @@
 import { Component, Prop, h } from '@stencil/core';
 import { Engine } from './snippets';
 
-const REPO = 'https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search';
+const REPO = 'https://github.com/Pamartinez/Freehand-Drawing-Map-Spatial-Search';
 
 @Component({ tag: 'fh-footer' })
 export class FhFooter {

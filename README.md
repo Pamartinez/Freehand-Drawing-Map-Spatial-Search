@@ -6,12 +6,12 @@
 
 Freehand polygon search with C# spatial types on the server and JSTS in the browser. Built on .NET 10 with Google Maps as the default map (add a key in `site/src/lib/google/config.js`) and a Leaflet and OpenStreetMap fallback that needs no key. The front end is built with Stencil.
 
-[![CI](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/ci.yml/badge.svg)](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/ci.yml)
-[![Pages](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/pages.yml/badge.svg)](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)
+[![CI](https://github.com/Pamartinez/Freehand-Drawing-Map-Spatial-Search/actions/workflows/ci.yml/badge.svg)](https://github.com/Pamartinez/Freehand-Drawing-Map-Spatial-Search/actions/workflows/ci.yml)
+[![Pages](https://github.com/Pamartinez/Freehand-Drawing-Map-Spatial-Search/actions/workflows/pages.yml/badge.svg)](https://pamartinez.github.io/Freehand-Drawing-Map-Spatial-Search/)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Live demo](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)** · **[Article](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/?page=article)** · **[Run it locally](#getting-started)**
+**[Live demo](https://pamartinez.github.io/Freehand-Drawing-Map-Spatial-Search/)** · **[Article](https://pamartinez.github.io/Freehand-Drawing-Map-Spatial-Search/?page=article)** · **[Run it locally](#getting-started)**
 
 ![The demo after the Watch it draw run: a loop around downtown Austin, 60 matching pins, and the results list](docs/screenshot-desktop.png)
 

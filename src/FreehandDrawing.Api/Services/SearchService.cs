@@ -13,11 +13,7 @@ public sealed class SearchService(ISpatialEngine engine, LocationStore store)
         var area = ValidatePolygonIntersects(@params);
         var polygon = engine.BuildMatcher(area);
 
-        var (minLat, minLng, maxLat, maxLng) = BoundsOf(@params);
-
-        return store.All
-            .Where(c => c.Latitude >= minLat && c.Latitude <= maxLat &&
-                        c.Longitude >= minLng && c.Longitude <= maxLng)
+        return store.InSquare(BoundsOf(@params))
             .Where(c => polygon.Intersects((double)c.Latitude, (double)c.Longitude))
             .ToList();
     }
@@ -43,12 +39,12 @@ public sealed class SearchService(ISpatialEngine engine, LocationStore store)
     }
 
     // Uses the box the page sent, and works it out from the points if it is missing.
-    private static (decimal MinLat, decimal MinLng, decimal MaxLat, decimal MaxLng) BoundsOf(ApiGeographyInformation p)
+    private static SearchBounds BoundsOf(ApiGeographyInformation p)
     {
         if (p.MinLat < p.MaxLat && p.MinLng < p.MaxLng)
-            return (p.MinLat, p.MinLng, p.MaxLat, p.MaxLng);
+            return new(p.MinLat, p.MinLng, p.MaxLat, p.MaxLng);
 
-        return (p.Geographies.Min(g => g.Latitude), p.Geographies.Min(g => g.Longitude),
-                p.Geographies.Max(g => g.Latitude), p.Geographies.Max(g => g.Longitude));
+        return new(p.Geographies.Min(g => g.Latitude), p.Geographies.Min(g => g.Longitude),
+                   p.Geographies.Max(g => g.Latitude), p.Geographies.Max(g => g.Longitude));
     }
 }

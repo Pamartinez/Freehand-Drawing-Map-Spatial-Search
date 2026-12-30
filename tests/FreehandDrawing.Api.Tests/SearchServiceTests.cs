@@ -95,6 +95,14 @@ public class SearchServiceTests
         Assert.Equal([1], Service(engine, Inside, Outside).ApplyMapPolygon(info).Select(r => r.Id));
     }
 
+    [Fact]
+    public void Square_keeps_its_edges_and_drops_what_is_outside()
+    {
+        var store = new LocationStore([Inside, Outside]);
+        var square = new SearchBounds(Inside.Latitude, Inside.Longitude, 30.32m, -97.88m);
+        Assert.Equal([1], store.InSquare(square).Select(r => r.Id));
+    }
+
     [Theory, MemberData(nameof(EngineData.All), MemberType = typeof(EngineData))]
     public void Wkt_does_not_depend_on_the_machine_culture(string engine)
     {

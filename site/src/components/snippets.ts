@@ -36,8 +36,8 @@ export const SHARED_SNIPPETS: Snippet[] = [
   {
     "title": "Searching inside the area",
     "lang": "C#",
-    "note": "The bounding box is a cheap first filter. Only the points that pass it are tested against the shape.",
-    "code": "public IReadOnlyList<Location> ApplyMapPolygon(ApiGeographyInformation @params)\n{\n    var area = ValidatePolygonIntersects(@params);\n    var polygon = engine.BuildMatcher(area);\n\n    var (minLat, minLng, maxLat, maxLng) = BoundsOf(@params);\n\n    return store.All\n        .Where(c => c.Latitude >= minLat && c.Latitude <= maxLat &&\n                    c.Longitude >= minLng && c.Longitude <= maxLng)\n        .Where(c => polygon.Intersects((double)c.Latitude, (double)c.Longitude))\n        .ToList();\n}"
+    "note": "The square around the drawing goes first, because a database can apply it with ordinary indexes. Only the points inside it are tested against the shape.",
+    "code": "public IReadOnlyList<Location> ApplyMapPolygon(ApiGeographyInformation @params)\n{\n    var area = ValidatePolygonIntersects(@params);\n    var polygon = engine.BuildMatcher(area);\n\n    // 1. the square: cheap, and what a database can do for you\n    // 2. the polygon: only on what is left\n    return store.InSquare(BoundsOf(@params))\n        .Where(c => polygon.Intersects(\n            (double)c.Latitude, (double)c.Longitude))\n        .ToList();\n}\n\n// LocationStore\npublic IEnumerable<Location> InSquare(SearchBounds square) =>\n    locations.Where(c =>\n        c.Latitude >= square.MinLat && c.Latitude <= square.MaxLat &&\n        c.Longitude >= square.MinLng && c.Longitude <= square.MaxLng);"
   },
   {
     "title": "The same search in the browser",

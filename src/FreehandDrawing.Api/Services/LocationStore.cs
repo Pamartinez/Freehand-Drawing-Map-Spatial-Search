@@ -9,6 +9,11 @@ public sealed class LocationStore(IReadOnlyList<Location> locations)
 
     public IReadOnlyList<Location> All => locations;
 
+    // With a real database this is the query: plain comparisons an index can serve, run before any shape maths.
+    public IEnumerable<Location> InSquare(SearchBounds square) =>
+        locations.Where(c => c.Latitude >= square.MinLat && c.Latitude <= square.MaxLat &&
+                             c.Longitude >= square.MinLng && c.Longitude <= square.MaxLng);
+
     public static LocationStore Load(string path)
     {
         using var stream = File.OpenRead(path);

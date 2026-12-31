@@ -10,7 +10,9 @@ export class FhTopbar {
 
   render() {
     const home = this.page === 'article' ? './' : '';
-    const other = this.engine === 'google' ? 'leaflet' : 'google';
+    const demo = (engine: Engine, label: string) => (
+      <a href={`?map=${engine}`} aria-current={!this.page && this.engine === engine ? 'page' : undefined}>{label}</a>
+    );
     return (
       <header class="topbar">
         <a class="brand" href={this.page === 'article' ? './' : '#top'} aria-label="Freehand Search, top of page">
@@ -21,12 +23,12 @@ export class FhTopbar {
           <span>Freehand Search</span>
         </a>
         <nav aria-label="Sections">
-          <a href={`${home}#demo`}>Demo</a>
+          {demo('leaflet', 'Demo Leaflet')}
+          {demo('google', 'Demo Google')}
           <a href={`${home}#how`}>How it works</a>
           <a href={`${home}#code`}>Code</a>
           <a href="?page=article" aria-current={this.page === 'article' ? 'page' : undefined}>Article</a>
           <a href={REPO}>GitHub</a>
-          {this.engine && <a href={`?map=${other}`}>{other === 'google' ? 'Google Maps' : 'Leaflet'}</a>}
         </nav>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
           <svg width="20" height="20" aria-hidden="true"><use href="#i-moon" /></svg>

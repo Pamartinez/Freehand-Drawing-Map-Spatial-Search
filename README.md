@@ -4,7 +4,7 @@
 
 **Draw a loop on a map. Get only the listings inside it.**
 
-Freehand polygon search with C# spatial types on the server and JSTS in the browser. Built on .NET 10 with Google Maps as the default map (add a key in `site/src/lib/google/config.js`) and a Leaflet and OpenStreetMap fallback that needs no key. The front end is built with Stencil.
+Freehand polygon search with C# spatial types on the server and JSTS in the browser. Built on .NET 10 with Leaflet and OpenStreetMap as the default map, which needs no key, and Google Maps as a second option (set the key in `site/src/lib/google/config.js`). The front end is built with Stencil.
 
 [![CI](https://github.com/Pamartinez/Freehand-Drawing-Map-Spatial-Search/actions/workflows/ci.yml/badge.svg)](https://github.com/Pamartinez/Freehand-Drawing-Map-Spatial-Search/actions/workflows/ci.yml)
 [![Pages](https://github.com/Pamartinez/Freehand-Drawing-Map-Spatial-Search/actions/workflows/pages.yml/badge.svg)](https://pamartinez.github.io/Freehand-Drawing-Map-Spatial-Search/)
@@ -67,7 +67,7 @@ The C# API runs these stages with `SqlGeography`, or NetTopologySuite where `Sql
 - **Watch it draw**, a scripted run of the whole flow with no pointer needed. It respects reduced-motion settings.
 - **Phone layout** with a Draw toggle, a results bottom sheet, and a map that stays still while you draw.
 - **Light and dark themes**.
-- **Two maps, one page.** Google Maps is used when a key is set in `site/src/lib/google/config.js`, otherwise Leaflet and OpenStreetMap. Add `?map=leaflet` or `?map=google` to force one. Leaflet and JSTS are vendored.
+- **Two maps, one page.** Leaflet and OpenStreetMap load by default. Add `?map=google` for Google Maps, which needs a key in `site/src/lib/google/config.js`. Leaflet and JSTS are vendored.
 
 <div align="center">
 <img src="docs/screenshot-mobile.png" alt="The phone layout: control buttons on top, the drawn shape on the map, and the results sheet underneath" width="280">

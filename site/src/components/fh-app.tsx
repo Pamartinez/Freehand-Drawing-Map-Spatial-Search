@@ -1,11 +1,8 @@
 import { Component, State, h } from '@stencil/core';
-import { GOOGLE_MAPS_KEY } from '../lib/google/config.js';
 import { Engine } from './snippets';
 
 const pickEngine = (): Engine => {
-  const asked = new URLSearchParams(location.search).get('map');
-  if (asked === 'google' || asked === 'leaflet') return asked;
-  return GOOGLE_MAPS_KEY ? 'google' : 'leaflet';
+  return new URLSearchParams(location.search).get('map') === 'google' ? 'google' : 'leaflet';
 };
 
 const isArticlePage = () => new URLSearchParams(location.search).get('page') === 'article';

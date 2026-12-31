@@ -31,7 +31,7 @@ export class FhArticle {
 
             <h2>Why I built it</h2>
             <p>I built this for a website that already let people search by radius: pick a point, pick a distance, get everything inside the circle. The people running the site wanted something looser. They wanted visitors to draw the area they meant, freehand, right on the map. A circle is a poor fit for a neighbourhood, a stretch of river, or the half of town you would actually drive to.</p>
-            <p>This project is a rebuild of that idea. The first version ran on Google Maps and .NET Framework. This one runs on Google Maps, with Leaflet and OpenStreetMap as a fallback that needs no API key, and it targets .NET 10. The listings you see in the demo are made up.</p>
+            <p>This project is a rebuild of that idea. The first version ran on Google Maps and .NET Framework. This one runs on Leaflet and OpenStreetMap, which need no API key, with Google Maps as a second option, and it targets .NET 10. The listings you see in the demo are made up.</p>
 
             <h2>Using the code</h2>
             <p>The page draws with JavaScript and sends the points of your stroke to a C# endpoint. The server turns them into a valid shape and searches inside it. Below, each piece is shown in the order the data moves, using the code from this repository.</p>
